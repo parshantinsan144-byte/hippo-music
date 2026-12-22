@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><link rel='icon' href='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NCA1NCI+PHJlY3Qgd2lkdGg9IjU0IiBoZWlnaHQ9IjU0IiByeD0iMTMiIGZpbGw9IiNmZjYwMjYiLz48cGF0aCBmaWxsPSIjMTAxMDEwIiBkPSJNMTYgMTJoN2wtMiAxMmgxMWwyLTEyaDdsLTUgMzBoLTdsMi0xMkgyMGwtMiAxMmgtN1pNMjUgMThoNWwtMyAxOGgtNVpNOCAyMWg0bC0yIDEySDZaTTQyIDIxaDRsLTIgMTJoLTRaIi8+PC9zdmc+DQo='><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hippo • Music Player</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"></head>
+<body>
+<header><div class="wrap">
+<strong aria-label="Hippo" title="Hippo"><svg viewBox="4 9 44 36"><path fill="currentColor" d="M16 12h7l-2 12h11l2-12h7l-5 30h-7l2-12H20l-2 12h-7ZM25 18h5l-3 18h-5ZM8 21h4l-2 12H6ZM42 21h4l-2 12h-4Z"/></svg></strong><button id="studio" data-i="studio">Studio</button>
+<nav><button id="library" class="active" data-i="library">Library</button><button id="likes" data-i="heart">Liked</button><button id="visual" data-i="wave">Immersive</button></nav><button id="mix" data-i="mix" title="Equalizer">Equalizer</button>
+<label id="search" data-i="search"><input type="search" placeholder="Search tracks..." aria-label="Search tracks"></label>
+<button id="import" data-i="plus">Add files</button><input id="files" hidden multiple type="file" accept="audio/*,video/*">
+</div></header>
+<main class="wrap">
+<section id="stage">
+<div id="screen"><video playsinline preload="metadata"></video><canvas></canvas><button id="restore" data-i="expand" title="Restore"></button></div>
+<div class="info"><div id="cover" class="art"></div>
+<div class="details"><small data-i="eq">NOW PLAYING</small>
+<h1></h1><div id="artist"></div>
+<div id="controls">
+<button id="shuffle" title="Shuffle" data-i="shuffle"></button>
+<button data-i="prev" title="Previous"></button><button data-i="play" title="Play"></button><button data-i="next" title="Next"></button>
+<button id="repeat" title="Repeat" data-i="repeat"></button>
+</div></div></div>
+<div id="corner"><button id="picture" title="Picture in picture" data-i="pip" hidden></button><button id="expand" title="Expand visualizer" data-i="expand"></button></div>
+<div id="mode"><button id="effects"></button><div id="choices" hidden></div></div>
+<div class="timeline"><time>0:00</time><input aria-label="Seek" type="range" min="0" max="1000" value="0"><time></time></div>
+</section>
+<section id="collection"><button id="closeList" data-i="down" title="Close library"></button><div id="mobileHead"></div><div id="tools"><h2>Tracks</h2><div id="filters"><button class="active">All</button><button data-i="audio">Audio</button><button data-i="video">Video</button></div>
+<button id="sort" data-i="sort">Default</button></div>
+<div class="grid labels"><span>#</span><span>Title</span><span>Artist</span><span>Genre</span><span data-i="clock"></span></div>
+<div id="rows"></div></section></main>
+<footer><div class="wrap"><button id="jump"><div class="art"></div><div><b></b><span></span></div></button><button id="love" title="Like" data-i="heart"></button><div id="transport"><button data-i="prev" title="Previous"></button><button data-i="play" title="Play"></button><button data-i="next" title="Next"></button></div><div class="timeline"><time></time><input aria-label="Seek" type="range" max="1000"><time></time></div><button id="volume" title="Mute" data-i="volume"></button><input id="level" aria-label="Volume" type="range" value="85"><button id="up" title="Library" data-i="up"></button></div></footer>
+<div id="menu" hidden></div><div id="toast" role="status" hidden></div>
+<dialog id="mixer"><div class="bar"><h3>EQUALIZER</h3><button id="save">Save mix</button><button id="power"></button><button data-i="close" title="Close" id="close"></button></div><div id="presets"></div><svg id="curve" viewBox="0 0 1000 230" preserveAspectRatio="none"></svg><div id="faders"></div><label id="bass">Bass boost<input type="range" min="0" max="8"><output></output></label></dialog><script src="shaders.js"></script><script src="app.js"></script><script src="mix.js"></script><script src="flux.js"></script><script src="analysis.js"></script><script src="studio.js"></script></body></html>
+

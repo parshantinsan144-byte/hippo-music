@@ -1,0 +1,13 @@
+{
+  "name": "hippo-web",
+  "private": true,
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "pack": "node pack.js",
+    "test": "node checks/player.js && node checks/reorder.js && node checks/studio-edges.js",
+    "test:studio": "node checks/studio.js"
+  }
+}

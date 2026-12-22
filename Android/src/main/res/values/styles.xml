@@ -1,0 +1,8 @@
+<resources>
+    <style name="HippoBase" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0C0C0E</item>
+        <item name="android:statusBarColor">#0C0C0E</item>
+        <item name="android:navigationBarColor">#0C0C0E</item>
+    </style>
+    <style name="HippoTheme" parent="HippoBase"/>
+</resources>

@@ -3,6 +3,7 @@ services:
     name: echoform-video-api
     runtime: node
     plan: free
+    rootDir: backend
     buildCommand: npm install
     startCommand: npm start
     envVars:

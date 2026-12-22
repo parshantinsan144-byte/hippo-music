@@ -1,0 +1,55 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.5.2'
+        classpath 'com.chaquo.python:gradle:17.2.0'
+    }
+}
+apply plugin: 'com.android.application'
+apply plugin: 'com.chaquo.python'
+
+android {
+    namespace 'in.hippo.player'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'in.hippo.player'
+        minSdk 26
+        targetSdk 34
+        versionCode 22
+        versionName '2.6.2'
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+    }
+    flavorDimensions 'edition'
+    productFlavors { winter { dimension 'edition' } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir '../Shared/assets'
+}
+def chaquopyPython = System.getenv('HIPPO_PYTHON')
+if (!chaquopyPython) {
+    def localAppData = System.getenv('LOCALAPPDATA')
+    def installedPython = localAppData ? file("${localAppData}/Programs/Python/Python312/python.exe") : null
+    if (installedPython?.exists()) chaquopyPython = installedPython.absolutePath
+}
+chaquopy { defaultConfig {
+        if (chaquopyPython) buildPython chaquopyPython
+        version '3.12'
+        pip {
+            install 'ytmusicapi==1.12.4'
+            install 'yt-dlp==2026.12.12'
+        }
+    } }
+repositories { google(); mavenCentral() }
+dependencies {
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-session:1.4.1'
+    implementation 'androidx.core:core:1.13.1'
+}
+
+
+
+
+
+
