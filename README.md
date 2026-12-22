@@ -1,7 +1,7 @@
 # Hippo
 
 <p align="center">
-  <img src="assets/hippo-cover.svg" alt="Hippo — music for every moment" width="100%" />
+  <img src="assets/hippo-cover.svg/hippo-cover.svg" alt="Hippo — music for every moment" width="100%" />
 </p>
 
 Hippo is an Android music player built to make listening feel effortless. Find music, keep your favorites close, and control playback from a calm, modern interface.
