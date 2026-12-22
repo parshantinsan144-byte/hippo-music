@@ -9,6 +9,14 @@ Hippo is a music player for Android, designed to make listening simple and enjoy
 - Save favorite tracks for quick access.
 - Enjoy a polished interface with a built-in audio player.
 
+## Technology
+
+- **Language:** Java 17
+- **Platform:** Android SDK (minimum Android 8.0)
+- **Build system:** Gradle
+- **Audio playback:** AndroidX Media3
+- **Python integration:** Chaquopy
+
 ## Install
 
 Download the latest APK from [Hippo Releases](https://github.com/parshantinsan144-byte/hippo-music/releases) and open it on your Android device. If Android asks, allow your browser or file manager to install apps, then follow the on-screen steps.
