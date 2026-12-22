@@ -48,7 +48,7 @@ final class Library {
     private void refresh(){
         int token=++generation;
         // Scoped storage filters MediaStore rows to those already visible to Hippo.
-        boolean music=Build.VERSION.SDK_INT>=29||audio(),movies=Build.VERSION.SDK_INT>=29||video()||partial();
+        boolean music=audio(),movies=video()||partial();
         worker.execute(()->{
             ArrayList<Entry> found=new ArrayList<>();
             HashSet<String> missing=new HashSet<>();

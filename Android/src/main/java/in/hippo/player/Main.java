@@ -321,17 +321,29 @@ public final class Main extends Mixer {
         },handler::post);
     }
     void requestLibraryAccess(){
+        if(prefs.getBoolean("mediaAccessPromptShown",false)){
+            mediaAccessChosen=true;
+            if(prefs.getBoolean("mediaAccessAlways",false))library.start();
+            return;
+        }
         new AlertDialog.Builder(this).setTitle("Access your media")
             .setMessage("Hippo can add audio and videos on this device to your library.")
             .setPositiveButton("Allow",(d,w)->{
-                prefs.edit().putBoolean("mediaAccessAlways",true).apply();
+                prefs.edit().putBoolean("mediaAccessPromptShown",true)
+                    .putBoolean("mediaAccessAlways",true).apply();
                 grantMediaAccess();
             })
             .setNegativeButton("Deny",(d,w)->{
-                prefs.edit().putBoolean("mediaAccessAlways",false).apply();
+                prefs.edit().putBoolean("mediaAccessPromptShown",true)
+                    .putBoolean("mediaAccessAlways",false).apply();
                 mediaAccessChosen=true;
+                library.start();
             })
-            .setNeutralButton("One-time access",(d,w)->grantMediaAccess())
+            .setNeutralButton("One-time access",(d,w)->{
+                prefs.edit().putBoolean("mediaAccessPromptShown",true)
+                    .putBoolean("mediaAccessAlways",false).apply();
+                grantMediaAccess();
+            })
             .setCancelable(false).show();
     }
     void grantMediaAccess(){
@@ -347,9 +359,7 @@ public final class Main extends Mixer {
         super.onRequestPermissionsResult(requestCode,permissions,results);
         if(requestCode!=4102)return;
         mediaAccessChosen=true;
-        if(prefs.getBoolean("mediaAccessAlways",false)&&results.length>0&&results[0]==0)
-            library.start();
-        else if(!prefs.getBoolean("mediaAccessAlways",false))library.start();
+        library.start();
     }
     void song(String uri,String name,String by,String album,boolean movie){
         songs.add(new MediaItem.Builder().setMediaId(uri).setUri(uri)

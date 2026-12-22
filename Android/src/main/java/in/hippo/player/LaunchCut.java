@@ -15,6 +15,7 @@ final class LaunchCut extends View {
     private final Paint ink=new Paint(Paint.ANTI_ALIAS_FLAG);
     private final ValueAnimator clock=ValueAnimator.ofFloat(0,1);
     private final int[] target=new int[2], origin=new int[2];
+    private final float[] snowX=new float[15],snowY=new float[15],snowSpeed=new float[15],snowRadius=new float[15];
     private float time;
 
     static void show(FrameLayout content,Ui.Icon mark){
@@ -23,7 +24,7 @@ final class LaunchCut extends View {
         mark.setAlpha(0);
         cut.setClickable(true);
         cut.setOnClickListener(v->cut.clock.end());
-        cut.clock.setDuration(1100);
+        cut.clock.setDuration(1450);
         cut.clock.setInterpolator(new LinearInterpolator());
         cut.clock.addUpdateListener(a->{
             cut.time=a.getAnimatedFraction();
@@ -55,6 +56,13 @@ final class LaunchCut extends View {
         }
         print.setShader(new BitmapShader(Bitmap.createBitmap(pixels,192,192,Bitmap.Config.ARGB_8888),
             Shader.TileMode.REPEAT,Shader.TileMode.REPEAT));
+        rng.setSeed(83);
+        for(int i=0;i<snowX.length;i++){
+            snowX[i]=(rng.nextFloat()-.5f)*.62f;
+            snowY[i]=rng.nextFloat()*.36f;
+            snowSpeed[i]=.5f+rng.nextFloat()*.42f;
+            snowRadius[i]=.0014f+rng.nextFloat()*.0018f;
+        }
         star.moveTo(0,-1);
         star.quadTo(.05f,-.08f,.86f,0);star.quadTo(.05f,.08f,0,1);
         star.quadTo(-.05f,.08f,-.86f,0);star.quadTo(-.05f,-.08f,0,-1);
@@ -97,6 +105,30 @@ final class LaunchCut extends View {
         c.save();c.translate(x,y);c.rotate(-12);c.scale(size,size);
         ink.setColor(0xfffff1cd);ink.setStyle(Paint.Style.FILL);
         c.drawPath(star,ink);c.restore();
+    }
+
+    private void snowfall(Canvas c,float cx,float cy,float unit){
+        float visibility=ease(.08f,.20f)*(1-ease(.86f,.99f));
+        ink.setStyle(Paint.Style.FILL);
+        ink.setColor(0xfffff3d9);
+        for(int i=0;i<snowX.length;i++){
+            float y=cy+(-.42f+snowY[i]+time*snowSpeed[i])*unit;
+            float x=cx+snowX[i]*unit+(float)sin(time*5+i*1.7f)*unit*.012f;
+            float twinkle=.68f+.32f*(float)sin(time*11+i*2.1f);
+            ink.setAlpha((int)(118*visibility*twinkle));
+            c.drawCircle(x,y,unit*snowRadius[i],ink);
+        }
+    }
+
+    private void wordmark(Canvas c,float cx,float cy,float size,float unit){
+        float alpha=ease(.16f,.29f)*(1-ease(.58f,.72f));
+        if(alpha<=0)return;
+        ink.setStyle(Paint.Style.FILL);
+        ink.setColor(Color.argb((int)(238*alpha),255,239,210));
+        ink.setTypeface(Typeface.create("sans-serif-medium",Typeface.BOLD));
+        ink.setTextAlign(Paint.Align.CENTER);
+        ink.setTextSize(unit*.052f);
+        c.drawText("HIPPO",cx,cy+size*.5f+unit*.11f,ink);
     }
 
     // Top and bottom sheets slide past one another, exposing a negative of the mark.
@@ -148,6 +180,8 @@ final class LaunchCut extends View {
         sheet(c,true,ease(.055f,.29f)-ease(.55f,.75f),size);
         glint(c,cx+.30f*unit,cy-.24f*unit,.068f*unit*(ease(.28f,.38f)-ease(.41f,.54f)));
         glint(c,cx-.32f*unit,cy+.21f*unit,.037f*unit*(ease(.34f,.44f)-ease(.46f,.55f)));
+        snowfall(c,cx,cy,unit);
+        wordmark(c,cx,cy,size,unit);
     }
 
     @Override protected void onDetachedFromWindow(){
