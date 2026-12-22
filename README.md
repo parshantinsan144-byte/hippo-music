@@ -1,26 +1,31 @@
 # Hippo
 
-Hippo is a music player for Android, designed to make listening simple and enjoyable. Browse your music, search for a track, and control playback from a clean, easy-to-use interface.
+<p align="center">
+  <img src="assets/hippo-cover.svg" alt="Hippo — music for every moment" width="100%" />
+</p>
 
-## Features
+Hippo is an Android music player built to make listening feel effortless. Find music, keep your favorites close, and control playback from a calm, modern interface.
 
-- Browse and search music on your device.
-- Play, pause, skip, and manage your listening queue.
-- Save favorite tracks for quick access.
-- Enjoy a polished interface with a built-in audio player.
+## What you can do
 
-## Technology
+- Search and play music with a familiar, list-based experience.
+- Keep audio playing with playback controls and a manageable queue.
+- Save favorite tracks so they are easy to find again.
+- Browse video results and play selected videos in the app.
+- Move between Music and Video while keeping the experience straightforward.
+- Enjoy Hippo’s animated identity and polished dark interface.
 
-- **Language:** Java 17
-- **Platform:** Android SDK (minimum Android 8.0)
-- **Build system:** Gradle
-- **Audio playback:** AndroidX Media3
-- **Python integration:** Chaquopy
+## Built with
 
-## Install
+- **Java 17** and the **Android SDK** (Android 8.0 and newer)
+- **Gradle** for builds
+- **AndroidX Media3** for audio playback
+- **Chaquopy** for Python integration
 
-Download the latest APK from [Hippo Releases](https://github.com/parshantinsan144-byte/hippo-music/releases) and open it on your Android device. If Android asks, allow your browser or file manager to install apps, then follow the on-screen steps.
+## Get Hippo
+
+Download the latest Android installer from [Hippo Releases](https://github.com/parshantinsan144-byte/hippo-music/releases), then open it on your device and follow Android’s install prompts.
 
 ## Feedback
 
-If you find a problem or have an idea to improve Hippo, open an issue in this repository.
+Found an issue or have an idea? [Open an issue](https://github.com/parshantinsan144-byte/hippo-music/issues) and include your Android version and a short description of what happened.
