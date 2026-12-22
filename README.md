@@ -1,25 +1,18 @@
-# Echoform
+# Hippo
 
-Echoform is a music listening app for discovering and enjoying audio and video in one place. Its clean interface makes it easy to search, browse, and play your favorites.
+Hippo is a music player for Android, designed to make listening simple and enjoyable. Browse your music, search for a track, and control playback from a clean, easy-to-use interface.
 
 ## Features
 
-- Search and play music with the existing audio player.
-- Switch between Music and Video search.
-- Browse YouTube video results with thumbnails, titles, and channel names.
-- Play selected videos in the app using the YouTube embedded player.
-- Includes a Node.js service for server-side YouTube video search.
+- Browse and search music on your device.
+- Play, pause, skip, and manage your listening queue.
+- Save favorite tracks for quick access.
+- Enjoy a polished interface with a built-in audio player.
 
-## Get the Android app
+## Install
 
-Download the latest Android APK from [GitHub Releases](https://github.com/parshantinsan144-byte/hippo-music/releases). On your Android device, open the downloaded APK and follow the installation prompts. Android may ask you to allow installation from your browser or file manager.
+Download the latest APK from [Hippo Releases](https://github.com/parshantinsan144-byte/hippo-music/releases) and open it on your Android device. If Android asks, allow your browser or file manager to install apps, then follow the on-screen steps.
 
-## Video search service
+## Feedback
 
-The repository includes a Node.js service that searches YouTube through the YouTube Data API. It requires Node.js 20 or newer and a `YOUTUBE_API_KEY` environment variable. Setup and deployment details are in [the backend guide](backend/README.md). Keep the key private: do not commit `.env` files or publish API keys in the app or repository.
-
-The service must be deployed and configured before an app can use its hosted endpoint. Add `YOUTUBE_API_KEY` as a private environment variable in your hosting provider.
-
-## License
-
-No license has been specified yet. All rights are reserved by the project owner unless a license is added to this repository.
+If you find a problem or have an idea to improve Hippo, open an issue in this repository.
