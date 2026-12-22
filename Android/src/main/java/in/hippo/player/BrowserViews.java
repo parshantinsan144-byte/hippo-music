@@ -844,18 +844,10 @@ final class BrowserViews {
     private void runVideoSearch(){
         String q=searchInput.getText().toString().trim();
         if(q.isEmpty()||mediaMode!=1)return;
-        String key=m.prefs.getString("youtubeApiKey","").trim();
-        if(key.isEmpty()){
-            searchingOnline=false;lastOnlineFailed=false;refreshSearch();
-            m.requestYouTubeApiKey(()->{
-                if(mediaMode==1&&q.equals(searchInput.getText().toString().trim()))runVideoSearch();
-            });
-            return;
-        }
         lastVideoQuery=q;searchingOnline=true;lastOnlineFailed=false;refreshSearch();
         m.onlineWorker.execute(()->{
             ArrayList<YouTubeVideos.Video> found=null;
-            try{found=YouTubeVideos.search(m,q,key);}catch(Throwable ignored){}
+            try{found=YouTubeVideos.search(q);}catch(Throwable ignored){}
             final ArrayList<YouTubeVideos.Video> result=found;
             m.handler.post(()->{
                 if(m.isDestroyed()||mediaMode!=1||!q.equals(searchInput.getText().toString().trim()))return;
@@ -933,9 +925,8 @@ final class BrowserViews {
         if(mediaMode==1){
             searchStatus.setText("Videos · "+onlineVideos.size()+suffix);
             if(onlineVideos.isEmpty()){
-                String message=searchingOnline?"Searching YouTube videos…":m.prefs.getString("youtubeApiKey","").isEmpty()
-                    ?"Add a YouTube Data API key to search videos":lastOnlineFailed
-                    ?"Video search failed. Check the API key and internet connection."
+                String message=searchingOnline?"Searching videos…":lastOnlineFailed
+                    ?"Video search is unavailable. Check your connection and try again."
                     :q.isEmpty()?"Search for a video":"No videos match your search";
                 addEmpty(searchResults,message);
             }else{

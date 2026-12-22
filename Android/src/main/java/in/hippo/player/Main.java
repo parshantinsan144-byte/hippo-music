@@ -10,7 +10,6 @@ import android.view.*;
 import android.widget.*;
 import android.webkit.WebView;
 import android.webkit.WebSettings;
-import android.text.InputType;
 
 import android.util.Rational;
 import androidx.media3.common.*;
@@ -88,7 +87,6 @@ public final class Main extends Mixer {
     boolean ready;
     boolean mediaAccessChosen;
     boolean homeVisible=true;
-    boolean youtubeKeyPromptShowing;
     void restoreOrder(){
         palette.clear();
         for(int i=0;i<songs.size();i++)palette.put(songs.get(i).mediaId,colors[i%colors.length]);
@@ -706,28 +704,6 @@ public final class Main extends Mixer {
     void showPlayerScreen(){showScreen(SCREEN_PLAYER,true);}
     void showPlayer(){showPlayerScreen();}
     void showAlbumScreen(){showScreen(SCREEN_ALBUM,true);}
-    void requestYouTubeApiKey(Runnable onSaved){
-        if(youtubeKeyPromptShowing)return;
-        youtubeKeyPromptShowing=true;
-        EditText key=new EditText(this);
-        key.setSingleLine(true);
-        key.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        key.setHint("YouTube Data API v3 key");
-        key.setPadding(dp(14),dp(10),dp(14),dp(10));
-        LinearLayout content=line(true);content.setPadding(dp(20),0,dp(20),0);
-        add(content,label("Video search uses the official YouTube Data API. Restrict your key to YouTube Data API v3.",13,MUTED),F,54,0);
-        add(content,key,F,48,0).setBackground(pill(PANEL,12));
-        AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Set up video search")
-            .setView(content).setNegativeButton("Cancel",null)
-            .setPositiveButton("Save",(d,w)->{
-                String value=key.getText().toString().trim();
-                if(value.length()<20){toast("That API key looks too short");return;}
-                prefs.edit().putString("youtubeApiKey",value).apply();
-                if(onSaved!=null)onSaved.run();
-            }).create();
-        dialog.setOnDismissListener(d->youtubeKeyPromptShowing=false);
-        dialog.show();
-    }
     void playYouTubeVideo(YouTubeVideos.Video selectedVideo){
         if(!selectedVideo.id.matches("[A-Za-z0-9_-]{11}"))return;
         if(player!=null)player.pause();
